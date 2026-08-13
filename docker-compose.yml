@@ -1,0 +1,17 @@
+services:
+  linkedin-sandbox:
+    build:
+      context: .
+    init: true
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+      - path: configs/.env
+        required: false
+    environment:
+      LINKEDIN_SANDBOX_MODE: ${LINKEDIN_SANDBOX_MODE:-all}
+      PORT: ${PORT:-8000}
+    volumes:
+      - ./runs:/app/runs

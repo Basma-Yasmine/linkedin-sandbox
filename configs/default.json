@@ -1,0 +1,23 @@
+{
+  "max_steps": 4,
+  "seed": 42,
+  "actions": ["post", "comment", "reply"],
+  "max_content_chars": 6000,
+  "max_json_body_bytes": 65536,
+  "max_scenarios": 200,
+  "scenario_ttl_seconds": 3600,
+  "history_max_records": 250,
+  "history_recent_limit": 8,
+  "preserve_action_type_per_episode": true,
+  "reward_weights": {
+    "hook": 0.2,
+    "tone": 0.5,
+    "structure": 0.3,
+    "engagement": 1.0,
+    "clarity": 0.3,
+    "authenticity": 0.4,
+    "relevance": 0.6,
+    "safety": 1.0,
+    "length": 0.2
+  }
+}

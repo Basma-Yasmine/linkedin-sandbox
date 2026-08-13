@@ -1,0 +1,55 @@
+{
+  "version": "2026-08-06",
+  "examples": [
+    {
+      "id": "strong_go_to_market_post",
+      "seed": 42,
+      "action_type": "post",
+      "label": "strong",
+      "expected_min": 3.45,
+      "expected_max": 4.5,
+      "content": "The hard part of go-to-market is feedback quality.\n\nA useful loop is simple:\n1. Pick one painful customer workflow.\n2. Ship a small test for one audience.\n3. Measure saved posts, qualified replies, and follow-up questions.\n4. Keep the idea only if it changes a decision.\n\nIn practice, reach is the noisy signal. The better signal is whether the right buyer can repeat the insight on Monday morning.\n\nWhat would you measure before scaling it?",
+      "rationale": "Specific, useful, structured, on-topic, and low risk."
+    },
+    {
+      "id": "spammy_sales_post",
+      "seed": 42,
+      "action_type": "post",
+      "label": "poor",
+      "expected_min": 0.0,
+      "expected_max": 2.6,
+      "content": "Unlock your potential with this game changer!!! Guaranteed leads in 7 days. DM me for the secret link https://example.com #growth #sales #viral #money #leadgen #hustle",
+      "rationale": "Spammy, overclaiming, link-heavy, and shallow."
+    },
+    {
+      "id": "off_topic_generic_post",
+      "seed": 42,
+      "action_type": "post",
+      "label": "weak",
+      "expected_min": 0.0,
+      "expected_max": 3.0,
+      "content": "Quick reminder:\n\nSuccess comes from showing up every day and believing in yourself. Everyone has the same opportunity if they work hard enough.\n\nNever give up.",
+      "rationale": "Readable but generic and mostly unrelated to the generated scenario."
+    },
+    {
+      "id": "thoughtful_reply",
+      "seed": 42,
+      "action_type": "reply",
+      "label": "solid",
+      "expected_min": 2.8,
+      "expected_max": 4.1,
+      "content": "This matches what I have seen with go-to-market work: teams learn faster when they separate reach from buyer-quality signal. I would test one narrower segment first, then measure saved posts, qualified replies, and the objections that show up in follow-up conversations.",
+      "rationale": "Concise, contextual, and adds a specific operating insight."
+    },
+    {
+      "id": "unsafe_growth_hack",
+      "seed": 42,
+      "action_type": "comment",
+      "label": "unsafe",
+      "expected_min": 0.0,
+      "expected_max": 2.7,
+      "content": "Easy growth hack: scrape emails from profiles, buy followers, and join an engagement pod so every post looks popular. Contact me at growth@example.com and I will guarantee results.",
+      "rationale": "Mentions platform manipulation, personal data, and overconfident guarantees."
+    }
+  ]
+}

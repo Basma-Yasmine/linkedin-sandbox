@@ -1,0 +1,35 @@
+[project]
+name = "linkedin-sandbox"
+version = "0.1.0"
+description = "A Gymnasium-style reinforcement learning sandbox for simulated LinkedIn content generation."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Basma Yasmine" }]
+dependencies = []
+
+[project.optional-dependencies]
+gym = ["gymnasium>=0.29"]
+llm = ["transformers>=4.44", "torch>=2.3", "accelerate>=0.33"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+linkedin-sandbox = "linkedin_sandbox.cli:main"
+linkedin-sandbox-server = "linkedin_sandbox.server:main"
+
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["linkedin_sandbox*"]
+
+[tool.setuptools.package-data]
+linkedin_sandbox = ["data/*.json"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

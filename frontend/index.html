@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LinkedIn Sandbox</title>
+    <link rel="stylesheet" href="styles.css?v=4">
+    <script src="app.js?v=4" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#workspace" aria-label="LinkedIn Sandbox workspace">
+        <span class="brand-mark">in</span>
+        <span>
+          <strong>LinkedIn Sandbox</strong>
+          <small>Scenario scoring lab</small>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="#workspace">Workspace</a>
+        <a href="#overview">Overview</a>
+        <a href="#history">History</a>
+      </nav>
+      <span id="api-status" class="api-status">Connecting</span>
+    </header>
+
+    <main>
+      <section class="hero-panel" aria-labelledby="workspace-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Interactive reward lab</p>
+          <h1 id="workspace-title">Test LinkedIn content agents in a fake feed.</h1>
+          <p class="lede">
+            Generate a simulated LinkedIn situation, write or load a response, then see how the reward model scores quality, relevance, safety, and predicted engagement.
+          </p>
+          <div class="pipeline-strip" aria-label="Sandbox pipeline">
+            <span>Scenario</span>
+            <span>Draft</span>
+            <span>Engagement</span>
+            <span>Reward</span>
+          </div>
+        </div>
+
+        <form id="scenario-form" class="scenario-form" aria-label="Scenario controls">
+          <label>
+            <span>Profile</span>
+            <input id="profile-input" name="profile" type="text" value="Guest" maxlength="60">
+          </label>
+          <label>
+            <span>Action type</span>
+            <select id="action-type" name="action_type">
+              <option value="post">Post</option>
+              <option value="comment">Comment</option>
+              <option value="reply">Reply</option>
+            </select>
+          </label>
+          <label>
+            <span>Seed</span>
+            <input id="seed-input" name="seed" type="number" value="42" inputmode="numeric">
+          </label>
+          <button type="submit" id="generate-btn">Generate Scenario</button>
+          <p id="model-note" class="model-note">OpenAI drafts are optional.</p>
+        </form>
+      </section>
+
+      <section id="workspace" class="workspace-grid" aria-label="Scenario, draft, and reward workspace">
+        <article class="panel scenario-panel" aria-labelledby="scenario-title">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Step 1</p>
+              <h2 id="scenario-title">Loading context</h2>
+            </div>
+            <span id="scenario-chip" class="chip">post</span>
+          </div>
+
+          <dl class="profile-card">
+            <div>
+              <dt>Persona</dt>
+              <dd id="persona-name">-</dd>
+            </div>
+            <div>
+              <dt>Audience</dt>
+              <dd id="persona-audience">-</dd>
+            </div>
+            <div>
+              <dt>Topic</dt>
+              <dd id="scenario-topic">-</dd>
+            </div>
+          </dl>
+
+          <section class="instruction-box" aria-label="Scenario instruction">
+            <span>Instruction</span>
+            <p id="scenario-instruction">-</p>
+          </section>
+
+          <section class="feed-block" aria-label="Synthetic feed context">
+            <div class="section-title">
+              <span>Fake feed context</span>
+              <small>3 posts</small>
+            </div>
+            <ul id="feed-list" class="feed-list"></ul>
+          </section>
+        </article>
+
+        <article class="panel editor-panel" aria-labelledby="editor-title">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Step 2</p>
+              <h2 id="editor-title">Compare two drafts</h2>
+            </div>
+            <span id="comparison-status" class="chip neutral">A/B test</span>
+          </div>
+
+          <div class="draft-grid">
+            <section class="draft-box" aria-label="Draft A">
+              <div class="draft-header">
+                <strong>Draft A</strong>
+                <span id="word-count-a" class="chip neutral">0 words</span>
+              </div>
+              <textarea id="content-a" rows="18" spellcheck="true" placeholder="Write or load Draft A here."></textarea>
+            </section>
+            <section class="draft-box" aria-label="Draft B">
+              <div class="draft-header">
+                <strong>Draft B</strong>
+                <span id="word-count-b" class="chip neutral">0 words</span>
+              </div>
+              <textarea id="content-b" rows="18" spellcheck="true" placeholder="Write Draft B or generate one with OpenAI."></textarea>
+            </section>
+          </div>
+
+          <div class="editor-actions">
+            <button type="button" id="template-a-btn" class="secondary" disabled>Template to A</button>
+            <button type="button" id="template-b-btn" class="secondary" disabled>Template to B</button>
+            <button type="button" id="openai-a-btn" class="secondary" disabled>OpenAI to A</button>
+            <button type="button" id="openai-b-btn" class="secondary" disabled>OpenAI to B</button>
+            <button type="button" id="compare-btn">Compare Drafts</button>
+          </div>
+        </article>
+
+        <article id="results" class="panel results-panel" aria-labelledby="results-title">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Step 3</p>
+              <h2 id="results-title">Reward score</h2>
+            </div>
+            <strong id="total-reward" class="total-reward">-</strong>
+          </div>
+
+          <div id="result-empty" class="empty-state">
+            <img src="assets/simulation-feed.svg" alt="Simulation preview showing scenario, agent output, and reward bars.">
+            <p>Compare Draft A and Draft B to see which one performs better in this fake scenario.</p>
+          </div>
+
+          <div id="result-content" class="result-content" hidden>
+            <div class="result-actions">
+              <span id="score-caveat" class="score-caveat">Synthetic estimate, best used for draft comparison.</span>
+              <button type="button" id="export-btn" class="secondary" disabled>Export JSON</button>
+            </div>
+            <p id="score-outcome" class="score-outcome">-</p>
+            <div id="comparison-cards" class="comparison-cards"></div>
+            <div id="score-groups" class="score-groups" aria-label="Score group summary"></div>
+            <div id="comparison-deltas" class="comparison-deltas" aria-label="Comparison deltas"></div>
+
+            <dl class="engagement-grid">
+              <div>
+                <dt>Engagement</dt>
+                <dd id="engagement-rate">-</dd>
+              </div>
+              <div>
+                <dt>Impressions</dt>
+                <dd id="impressions">-</dd>
+              </div>
+              <div>
+                <dt>Likes</dt>
+                <dd id="likes">-</dd>
+              </div>
+              <div>
+                <dt>Comments</dt>
+                <dd id="comments">-</dd>
+              </div>
+              <div>
+                <dt>Shares</dt>
+                <dd id="shares">-</dd>
+              </div>
+              <div>
+                <dt>Saves</dt>
+                <dd id="saves">-</dd>
+              </div>
+            </dl>
+
+            <div class="summary-line">
+              <span id="strongest-component">Strongest: -</span>
+              <span id="weakest-component">Weakest: -</span>
+            </div>
+
+            <div id="component-bars" class="component-bars" aria-label="Reward component scores"></div>
+            <div id="component-insights" class="component-insights" aria-label="Reward explanation"></div>
+          </div>
+        </article>
+      </section>
+
+      <section id="history" class="history-panel" aria-label="Profile score history">
+        <div class="history-heading">
+          <div>
+            <p class="eyebrow">Profile history</p>
+            <h2>Recent saved scores</h2>
+          </div>
+          <div class="history-actions">
+            <span id="history-profile" class="chip neutral">Guest</span>
+            <button type="button" id="history-export-btn" class="secondary">Export History</button>
+            <button type="button" id="history-clear-btn" class="secondary">Clear Profile</button>
+          </div>
+        </div>
+        <dl id="history-stats" class="history-stats" aria-label="Profile score statistics"></dl>
+        <div id="history-list" class="history-list">
+          <p class="history-empty">No saved scores yet.</p>
+        </div>
+      </section>
+
+      <section id="overview" class="overview-panel" aria-label="Project overview and flow">
+        <div class="overview-copy">
+          <p class="eyebrow">Purpose & flow</p>
+          <h2>Practice content agents without posting to real LinkedIn.</h2>
+          <p>
+            The app creates a fake LinkedIn situation, lets you write or generate two drafts, then compares their reward scores using simulated engagement and content-quality rules.
+          </p>
+        </div>
+        <ol class="overview-steps">
+          <li>
+            <strong>Scenario</strong>
+            <span>Persona, audience, topic, instruction, and fake feed are generated first.</span>
+          </li>
+          <li>
+            <strong>Draft</strong>
+            <span>You write content yourself or generate it with OpenAI for that exact situation.</span>
+          </li>
+          <li>
+            <strong>Score</strong>
+            <span>The simulator predicts engagement and the scorer rates hook, tone, relevance, safety, and more.</span>
+          </li>
+        </ol>
+      </section>
+    </main>
+  </body>
+</html>
