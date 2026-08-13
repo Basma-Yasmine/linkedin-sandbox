@@ -1,8 +1,16 @@
 # LinkedIn Sandbox
 
+[![CI](https://github.com/Basma-Yasmine/linkedin-sandbox/actions/workflows/ci.yml/badge.svg)](https://github.com/Basma-Yasmine/linkedin-sandbox/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
+
 A lightweight reinforcement learning sandbox for testing LinkedIn-style content agents.
 
-The first version runs without heavy dependencies. It exposes a Gymnasium-style API, simulates LinkedIn personas/feed context, scores generated posts/comments, and includes baseline agents plus a CLI demo. When you are ready to train with Qwen or another open-weight model, install the optional `llm` dependencies and plug in the Hugging Face adapter.
+Write a post, get simulated engagement and a multi-dimension reward score — no real posting, no API key, no GPU. It exposes a Gymnasium-style API, simulates LinkedIn personas and feed context, scores generated posts/comments, and ships with baseline agents, a CLI, and a web frontend.
+
+When you are ready to train with Qwen or another open-weight model, install the optional `llm` dependencies and plug in the Hugging Face adapter.
+
+> **Not affiliated with or endorsed by LinkedIn.** All personas, feed posts, and engagement figures are synthetic and generated locally.
 
 ## What This Project Does
 
@@ -177,3 +185,7 @@ The server now defaults to `127.0.0.1` when launched directly. Docker sets `HOST
 Scores are synthetic. Use them for draft-to-draft comparison inside the same scenario, not as a guarantee of real LinkedIn performance. The scorer returns component diagnostics, score groups, confidence, safety warnings, and winner deltas through the API and frontend.
 
 See `docs/rubric.md` and `docs/roadmap.md` for the scoring rubric, known limits, and next development path.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
